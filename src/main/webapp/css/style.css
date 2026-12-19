@@ -1,0 +1,905 @@
+/* =========================================================
+   Feuille de style de la plateforme Learn with us
+   Trois couleurs : violet, blanc cassé et blanc.
+   ========================================================= */
+
+:root {
+    --violet: #6d28d9;
+    --violet-fonce: #5b21b6;
+    --violet-clair: #ede9fe;   /* violet très clair pour les fonds sélectionnés */
+    --blanc-casse: #f7f5f2;
+    --blanc: #ffffff;
+    --texte: #2b2b2b;
+    --gris: #6b6b6b;
+    --bordure: #e4e0da;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--texte);
+    background: var(--blanc-casse);
+}
+
+a {
+    color: var(--violet);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 28px 0 12px;
+}
+
+/* ---------- barre du haut ---------- */
+
+.barre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 30px;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.barre .gauche, .barre .droite {
+    display: flex;
+    align-items: center;
+}
+
+.barre .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--texte);
+    margin-right: 28px;
+}
+
+/* logo : trois cercles l'un dans l'autre */
+.logo-icone,
+.logo-icone span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.logo-icone {
+    width: 32px;
+    height: 32px;
+    background: var(--violet);
+}
+
+.logo-icone > span {
+    width: 20px;
+    height: 20px;
+    background: var(--blanc);
+}
+
+.logo-icone > span > span {
+    width: 10px;
+    height: 10px;
+    background: var(--violet);
+}
+
+.barre .nav {
+    padding: 8px 12px;
+    margin-right: 4px;
+    border-radius: 6px;
+    color: var(--gris);
+    font-weight: 600;
+}
+
+.barre .nav:hover {
+    color: var(--violet);
+    text-decoration: none;
+}
+
+.barre .nav.actif {
+    color: var(--violet);
+    background: var(--violet-clair);
+}
+
+.profil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 16px;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--violet);
+    color: var(--blanc);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.profil .role {
+    display: block;
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.deconnexion {
+    padding: 7px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    color: var(--texte);
+}
+
+.deconnexion:hover {
+    border-color: var(--violet);
+    color: var(--violet);
+    text-decoration: none;
+}
+
+.contenu {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+/* ---------- bandeau d'accueil ---------- */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 26px;
+    border-radius: 8px;
+    background: var(--violet);
+    color: var(--blanc);
+}
+
+.hero h1 {
+    margin-bottom: 4px;
+}
+
+.hero p {
+    margin: 0;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 12px;
+}
+
+.hero-stat {
+    min-width: 105px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.hero-stat strong {
+    display: block;
+    font-size: 22px;
+}
+
+.hero-stat span {
+    font-size: 13px;
+}
+
+/* ---------- cartes ---------- */
+
+.carte {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.grille .carte {
+    margin-bottom: 0;
+}
+
+.carte h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.petit {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* carte de parcours */
+.carte-parcours {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.carte-parcours:hover {
+    border-color: var(--violet);
+}
+
+.carte-parcours .corps {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
+}
+
+.carte-parcours .corps p {
+    flex: 1;
+    margin: 8px 0;
+    color: var(--gris);
+    line-height: 1.5;
+}
+
+.carte-parcours .pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* bande du haut de la carte, avec le mot principal du parcours */
+.couverture {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--blanc-casse);
+    border-bottom: 1px solid var(--bordure);
+    color: var(--violet);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* ---------- boutons ---------- */
+
+.bouton, button {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--violet);
+    border-radius: 6px;
+    background: var(--violet);
+    color: var(--blanc);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover, button:hover {
+    background: var(--violet-fonce);
+    border-color: var(--violet-fonce);
+    text-decoration: none;
+}
+
+/* bouton secondaire : blanc avec bordure */
+.bouton.gris, .bouton.blanc {
+    background: var(--blanc);
+    color: var(--violet);
+}
+
+.bouton.gris:hover, .bouton.blanc:hover {
+    background: var(--violet-clair);
+}
+
+/* ---------- formulaires ---------- */
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input[type=text], input[type=email], input[type=password], input[type=number],
+select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--blanc);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--violet);
+}
+
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--violet);
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.recherche {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.recherche input {
+    flex: 1;
+}
+
+.recherche select {
+    width: 210px;
+}
+
+/* ---------- connexion / inscription ---------- */
+
+/* logo en haut, formulaire au centre dans une carte blanche */
+.page-auth {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 32px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.auth-centre {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 80px;
+}
+
+.formulaire {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+}
+
+.formulaire h1 {
+    margin-bottom: 4px;
+}
+
+.formulaire button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 11px;
+}
+
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ---------- messages ---------- */
+
+.message {
+    padding: 11px 15px;
+    margin-bottom: 18px;
+    border: 1px solid var(--violet);
+    border-radius: 6px;
+    background: var(--violet-clair);
+    color: var(--violet-fonce);
+}
+
+.message.erreur {
+    background: var(--blanc);
+    border-left-width: 5px;
+    font-weight: 600;
+}
+
+/* ---------- étiquettes ---------- */
+
+.niveau, .etat, .etiquette-quiz {
+    display: inline-block;
+    padding: 2px 9px;
+    border: 1px solid var(--violet);
+    border-radius: 4px;
+    background: var(--blanc);
+    color: var(--violet);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.couverture .niveau {
+    font-size: 11px;
+}
+
+/* "publié" plein, "brouillon" vide */
+.etat.publie {
+    background: var(--violet);
+    color: var(--blanc);
+}
+
+.etat.brouillon {
+    border-color: var(--bordure);
+    color: var(--gris);
+}
+
+.statut {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.statut.TERMINE {
+    color: var(--violet);
+    font-weight: 700;
+}
+
+.statut.EN_COURS {
+    color: var(--violet);
+}
+
+/* ---------- barre de progression ---------- */
+
+.progression {
+    height: 8px;
+    margin: 12px 0 6px;
+    border-radius: 4px;
+    background: var(--blanc-casse);
+    border: 1px solid var(--bordure);
+    overflow: hidden;
+}
+
+.progression div {
+    height: 100%;
+    background: var(--violet);
+}
+
+/* ---------- tableaux ---------- */
+
+.tableau {
+    padding: 0;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--bordure);
+    text-align: left;
+}
+
+th {
+    background: var(--blanc-casse);
+    color: var(--gris);
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- programme d'un parcours ---------- */
+
+.programme {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.programme li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.programme li:last-child {
+    border-bottom: none;
+}
+
+.programme .titre {
+    flex: 1;
+}
+
+/* numéro rond : vide = à faire, bordure = en cours, plein = terminé */
+.puce {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--bordure);
+    border-radius: 50%;
+    background: var(--blanc);
+    color: var(--gris);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.puce.EN_COURS {
+    border: 2px solid var(--violet);
+    color: var(--violet);
+}
+
+.puce.TERMINE {
+    border-color: var(--violet);
+    background: var(--violet);
+    color: var(--blanc);
+}
+
+.entete-parcours {
+    padding: 0;
+    overflow: hidden;
+}
+
+.entete-parcours .corps {
+    padding: 20px 24px;
+}
+
+/* ---------- lecture d'un micro-cours ---------- */
+
+.lecture {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.sommaire {
+    padding: 16px;
+}
+
+.sommaire h3 {
+    font-size: 13px;
+    color: var(--gris);
+    text-transform: uppercase;
+}
+
+.sommaire ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sommaire li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--texte);
+    font-size: 14px;
+}
+
+.sommaire li a:hover {
+    text-decoration: none;
+    color: var(--violet);
+}
+
+.sommaire li a.actif {
+    background: var(--violet-clair);
+    color: var(--violet);
+    font-weight: 600;
+}
+
+.sommaire .puce {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+}
+
+.texte-cours {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.encadre-quiz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--violet);
+    border-radius: 8px;
+    background: var(--blanc);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* ---------- badges ---------- */
+
+.badge {
+    text-align: center;
+    padding: 20px 14px;
+}
+
+.medaille {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--violet);
+    color: var(--blanc);
+    font-size: 24px;
+}
+
+.badge.non-obtenu .medaille {
+    background: var(--blanc-casse);
+    border: 1px solid var(--bordure);
+    color: var(--gris);
+}
+
+.badge.non-obtenu strong {
+    color: var(--gris);
+}
+
+/* ---------- statistiques admin ---------- */
+
+.grille.stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat .nombre {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--violet);
+}
+
+/* ---------- quiz ---------- */
+
+.quiz-entete {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 14px 20px;
+}
+
+.quiz-entete .progression {
+    margin-bottom: 0;
+}
+
+.question {
+    padding: 20px;
+}
+
+.question .numero {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--violet);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.question h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.option:hover {
+    border-color: var(--violet);
+}
+
+.option:has(input:checked) {
+    border-color: var(--violet);
+    background: var(--violet-clair);
+}
+
+.option input {
+    accent-color: var(--violet);
+}
+
+/* correction : bonne réponse en violet plein, mauvaise réponse barrée */
+.option.bonne {
+    border-color: var(--violet);
+    background: var(--violet-clair);
+    color: var(--violet-fonce);
+    font-weight: 600;
+}
+
+.option.mauvaise {
+    border-style: dashed;
+    border-color: var(--violet);
+    color: var(--gris);
+    text-decoration: line-through;
+}
+
+.option .marque {
+    margin-left: auto;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.valider {
+    text-align: center;
+    margin: 10px 0 30px;
+}
+
+.valider button {
+    padding: 12px 36px;
+    font-size: 15px;
+}
+
+.score {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.cercle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 130px;
+    height: 130px;
+    border: 8px solid var(--violet);
+    border-radius: 50%;
+    color: var(--violet);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.cercle.echec {
+    border-color: var(--bordure);
+}
+
+/* ---------- certificat ---------- */
+
+.certificat {
+    padding: 56px;
+    border: 3px double var(--violet);
+    outline: 10px solid var(--blanc-casse);
+    background: var(--blanc);
+    text-align: center;
+}
+
+.certificat .titre-certificat {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.certificat h1 {
+    font-size: 32px;
+    color: var(--violet);
+    margin: 10px 0;
+}
+
+.certificat .nom {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-style: italic;
+    margin: 16px 0;
+}
+
+.certificat .sceau {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin-top: 18px;
+    border-radius: 50%;
+    background: var(--violet);
+    color: var(--blanc);
+    font-size: 30px;
+}
+
+@media print {
+    .barre, .pas-imprimer {
+        display: none;
+    }
+    body {
+        background: var(--blanc);
+    }
+}
+
+/* ---------- notification WebSocket ---------- */
+
+#notification {
+    display: none;
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    max-width: 340px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--violet);
+    color: var(--blanc);
+}
+
+/* ---------- page d'erreur ---------- */
+
+.page-erreur {
+    max-width: 440px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.page-erreur .code {
+    font-size: 80px;
+    font-weight: 700;
+    color: var(--violet);
+}
+
+/* ---------- petits écrans ---------- */
+
+@media (max-width: 900px) {
+    .lecture {
+        grid-template-columns: 1fr;
+    }
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .grille.stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}

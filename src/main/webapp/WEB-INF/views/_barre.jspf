@@ -1,0 +1,47 @@
+<c:set var="cheminActuel" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
+<header class="barre">
+    <div class="gauche">
+        <a class="logo" href="${pageContext.request.contextPath}/dashboard">
+            <span class="logo-icone"><span><span></span></span></span> Learn with us
+        </a>
+        <a class="nav ${cheminActuel == '/dashboard' ? 'actif' : ''}" href="${pageContext.request.contextPath}/dashboard">Tableau de bord</a>
+        <a class="nav ${cheminActuel == '/parcours' ? 'actif' : ''}" href="${pageContext.request.contextPath}/parcours">Catalogue</a>
+        <c:if test="${sessionScope.user.role == 'PROF' || sessionScope.user.role == 'ADMIN'}">
+            <a class="nav ${cheminActuel == '/prof/parcours/nouveau' ? 'actif' : ''}" href="${pageContext.request.contextPath}/prof/parcours/nouveau">Créer un parcours</a>
+        </c:if>
+        <c:if test="${sessionScope.user.role == 'ADMIN'}">
+            <a class="nav ${cheminActuel == '/admin/utilisateurs' ? 'actif' : ''}" href="${pageContext.request.contextPath}/admin/utilisateurs">Utilisateurs</a>
+        </c:if>
+    </div>
+    <div class="droite">
+        <div class="profil">
+            <span class="avatar">${sessionScope.user.initiales}</span>
+            <span>
+                <strong><c:out value="${sessionScope.user.prenom}"/> <c:out value="${sessionScope.user.nom}"/></strong>
+                <span class="role">
+                    <c:choose>
+                        <c:when test="${sessionScope.user.role == 'ETUDIANT'}">Étudiant</c:when>
+                        <c:when test="${sessionScope.user.role == 'PROF'}">Professeur</c:when>
+                        <c:otherwise>Administrateur</c:otherwise>
+                    </c:choose>
+                </span>
+            </span>
+        </div>
+        <a class="deconnexion" href="${pageContext.request.contextPath}/logout">Déconnexion</a>
+    </div>
+</header>
+
+<div id="notification"></div>
+<script>
+    // notifications en temps réel (NotificationEndpoint)
+    (function () {
+        var protocole = location.protocol === "https:" ? "wss://" : "ws://";
+        var ws = new WebSocket(protocole + location.host + "${pageContext.request.contextPath}/ws/notifications");
+        ws.onmessage = function (event) {
+            var bloc = document.getElementById("notification");
+            bloc.textContent = event.data;
+            bloc.style.display = "block";
+            setTimeout(function () { bloc.style.display = "none"; }, 6000);
+        };
+    })();
+</script>

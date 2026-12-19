@@ -1,0 +1,6 @@
+<c:if test="${not empty flashInfo}">
+    <div class="message info"><c:out value="${flashInfo}"/></div>
+</c:if>
+<c:if test="${not empty flashErreur}">
+    <div class="message erreur"><c:out value="${flashErreur}"/></div>
+</c:if>
